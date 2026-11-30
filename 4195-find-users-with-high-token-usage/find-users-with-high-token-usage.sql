@@ -3,9 +3,10 @@ SELECT
     user_id,
     COUNT(prompt) AS prompt_count,
     ROUND(
-        SUM(tokens)/ COUNT(prompt) , 2
-    ) AS avg_tokens
+        AVG(tokens) , 2
+    )AS avg_tokens
 FROM prompts
 GROUP BY user_id
-HAVING COUNT(tokens)>= 3 AND  MAX(tokens) > AVG(tokens)
-ORDER BY avg_tokens DESC , user_id ASC;
+HAVING COUNT(prompt)>= 3 AND
+    AVG(tokens)< MAX(tokens)
+ORDER BY avg_tokens DESC , user_id;
