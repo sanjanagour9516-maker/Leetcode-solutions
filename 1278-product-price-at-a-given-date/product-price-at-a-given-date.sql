@@ -1,16 +1,14 @@
 # Write your MySQL query statement below
-SELECT p.product_id,
-       COALESCE(t.new_price, 10) AS price
-FROM
-(
-    SELECT DISTINCT product_id
-    FROM Products
-) p
-LEFT JOIN Products t
-ON p.product_id = t.product_id
-AND t.change_date = (
-    SELECT MAX(change_date)
-    FROM Products
-    WHERE product_id = p.product_id
-      AND change_date <= '2019-08-16'
-);
+SELECT
+    product_id,
+    COALESCE(
+        (SELECT new_price
+         FROM Products p2
+         WHERE p2.product_id = p1.product_id
+           AND p2.change_date <= '2019-08-16'
+         ORDER BY p2.change_date DESC
+         LIMIT 1),
+        10
+    ) AS price
+FROM Products p1
+GROUP BY product_id;
