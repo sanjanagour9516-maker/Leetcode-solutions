@@ -5,5 +5,5 @@ SELECT
 FROM Users u
 LEFT JOIN Rides r
 ON u.id = r.user_id
-GROUP BY u.id, u.name
-ORDER BY travelled_distance DESC, u.name ASC;
+GROUP BY u.id
+ORDER BY SUM(r.distance) DESC , u.name ;
