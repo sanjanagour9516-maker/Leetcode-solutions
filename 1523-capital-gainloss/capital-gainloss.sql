@@ -2,10 +2,10 @@
 SELECT
     stock_name,
     SUM(
-        CASE WHEN operation = 'sell' THEN price
-            WHEN operation = 'buy' THEN -price
-            END
+        CASE WHEN operation = 'Sell' THEN price
+        WHEN operation = 'Buy' THEN -price
+        ELSE 0
+        END
     ) AS capital_gain_loss
 FROM Stocks
-GROUP BY stock_name
-ORDER BY capital_gain_loss;
+GROUP BY stock_name ;
