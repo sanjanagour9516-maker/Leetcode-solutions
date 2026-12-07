@@ -1,5 +1,6 @@
 # Write your MySQL query statement below
-SELECT *
+SELECT
+    *
 FROM Users
 WHERE REGEXP_LIKE(
     mail,
