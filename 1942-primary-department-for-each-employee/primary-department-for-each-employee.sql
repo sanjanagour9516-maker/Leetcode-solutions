@@ -1,15 +1,13 @@
 # Write your MySQL query statement below
-SELECT 
+SELECT
     employee_id,
     department_id
 FROM Employee
 WHERE primary_flag = 'Y' 
- 
- UNION 
-
- SELECT
+UNION 
+SELECT 
     employee_id,
     department_id
 FROM Employee
-GROUP BY employee_id
+GROUP BY employee_id 
 HAVING COUNT(*) = 1;
