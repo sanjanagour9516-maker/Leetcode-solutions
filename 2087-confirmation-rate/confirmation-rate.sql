@@ -3,13 +3,11 @@ SELECT
     s.user_id,
     ROUND(
         IFNULL(
-           SUM(
-            CASE WHEN action = 'timeout' THEN 0
-                WHEN action = 'confirmed' THEN 1
-                END
-           ) / COUNT(*), 0
-
-        ),2
+        SUM(
+            CASE WHEN c.action = 'confirmed' THEN 1
+            ELSE 0
+            END
+        )/count(*), 0) , 2
     ) AS confirmation_rate
 FROM Signups s
 LEFT JOIN Confirmations c
